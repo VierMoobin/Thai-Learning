@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lesson 4 - Everyday Thai Writing Practice</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .lesson-header {
+      text-align: center;
+      max-width: 960px;
+      margin: 0 auto 22px;
+      color: #34495e;
+    }
+    .lesson-header p {
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-top: 18px;
+      color: #4a5a6a;
+    }
+    .lesson-controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px auto 28px;
+      max-width: 960px;
+    }
+    .lesson-controls input,
+    .lesson-controls button {
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid #cbd5e0;
+      font-size: 1rem;
+    }
+    .lesson-controls input {
+      flex: 1;
+      min-width: 260px;
+      background: white;
+    }
+    .lesson-controls button {
+      background: #48a3c6;
+      color: white;
+      border-color: transparent;
+      cursor: pointer;
+    }
+    .word-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 auto;
+      max-width: 1200px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border-radius: 16px;
+    }
+    .word-table th,
+    .word-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #e8eef5;
+      text-align: left;
+      font-size: 0.98rem;
+      color: #34495e;
+    }
+    .word-table thead {
+      background: linear-gradient(135deg, #48a3c6 0%, #3d8ba8 100%);
+      color: white;
+    }
+    .word-table tbody tr:nth-child(odd) {
+      background: #fbfdff;
+    }
+    .word-table tbody tr:hover {
+      background: #eef7ff;
+    }
+    .listen-btn {
+      background: linear-gradient(135deg, #48a3c6 0%, #3d8ba8 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.2s ease;
+    }
+    .listen-btn:hover {
+      transform: translateY(-1px);
+    }
+    .practice-panel {
+      max-width: 960px;
+      margin: 40px auto 60px;
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+    }
+    .practice-panel h2 {
+      margin-bottom: 18px;
+      color: #2c3e50;
+      text-align: center;
+    }
+    .practice-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .practice-row select,
+    .practice-row .practice-action,
+    .practice-row textarea {
+      width: 100%;
+    }
+    .practice-row textarea {
+      min-height: 80px;
+      resize: vertical;
+      border-radius: 14px;
+      border: 1px solid #cbd5e0;
+      padding: 14px;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #34495e;
+    }
+    .practice-info {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: #34495e;
+      font-size: 1.3rem;
+    }
+    .practice-info span {
+      font-weight: 700;
+    }
+    .practice-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .practice-result {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 18px;
+      border-radius: 16px;
+    }
+    .practice-result.correct {
+      background: #e6f7ed;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .practice-result.wrong {
+      background: #fdecea;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .practice-canvas-wrapper {
+      margin-top: 22px;
+      border: 1px solid #cbd5e0;
+      border-radius: 16px;
+      padding: 18px;
+      background: #f8fbff;
+    }
+    .practice-canvas-wrapper > strong {
+      font-size: 1.2rem;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .practice-canvas-wrapper canvas {
+      width: 100%;
+      height: 240px;
+      border: 1px solid #dbe7f2;
+      border-radius: 14px;
+      background: white;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .clear-canvas-btn {
+      margin-top: 12px;
+      background: #ff6b6b;
+      border-color: transparent;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 18px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .clear-canvas-btn:hover {
+      background: #e85353;
+    }
+    @media (max-width: 880px) {
+      .practice-row {
+        grid-template-columns: 1fr;
+      }
+      .lesson-controls {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="back-btn top-left" onclick="window.location.href='index.html'">⬅ Back</button>
+  <div class="lesson-header">
+    <h1>Lesson 4: Writing Practice with 20 Everyday Thai Words</h1>
+    <p>Practice 20 common Thai words used in daily life. Use the writing canvas below to write each word with your mouse.</p>
+  </div>
+
+  <table class="word-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Thai</th>
+        <th>Pronunciation</th>
+        <th>Meaning</th>
+        <th>Listen</th>
+      </tr>
+    </thead>
+    <tbody id="wordTableBody"></tbody>
+  </table>
+
+  <section class="practice-panel">
+    <h2>Writing Practice</h2>
+    <div class="practice-row">
+      <select id="practiceWordSelect"></select>
+    </div>
+    <div class="practice-info">
+      <div><strong>Thai:</strong> <span id="practiceThai">-</span></div>
+      <div><strong>Pronunciation:</strong> <span id="practiceRoman">-</span></div>
+      <div><strong>Meaning:</strong> <span id="practiceMeaning">-</span></div>
+    </div>
+    <div class="practice-actions">
+      <button id="practiceCheck" type="button" class="quiz-button">Check Writing</button>
+      <button id="practiceShow" type="button" class="quiz-button">Show Correct</button>
+      <button id="recordSpeechBtn" type="button" class="quiz-button">Record Pronunciation</button>
+    </div>
+    <div id="speechResult" style="margin-top:14px; font-size:1rem; color:#34495e"></div>
+    <div class="practice-canvas-wrapper">
+      <strong>Write with your mouse:</strong>
+      <canvas id="writeCanvas" width="900" height="240"></canvas>
+      <button id="clearCanvasBtn" type="button" class="clear-canvas-btn">Clear Canvas</button>
+    </div>
+    <div id="practiceResult"></div>
+  </section>
+
+  <script>
+    const words = [
+    { thai: 'สวัสดี', roman: 'sawatdee', meaning: 'hello', audio: 'audio/sawatdee.mp3' },
+    { thai: 'ขอบคุณ', roman: 'khobkhun', meaning: 'thank you', audio: 'audio/khobkhun.mp3' },
+    { thai: 'บ้าน', roman: 'baan', meaning: 'house', audio: 'audio/baan.mp3' },
+    { thai: 'อาหาร', roman: 'ahan', meaning: 'food', audio: 'audio/ahan.mp3' },
+    { thai: 'น้ำ', roman: 'nam', meaning: 'water', audio: 'audio/nam.mp3' },
+    { thai: 'ข้าว', roman: 'khao', meaning: 'rice', audio: 'audio/khao.mp3' },
+    { thai: 'ไป', roman: 'pai', meaning: 'go', audio: 'audio/pai.mp3' },
+    { thai: 'มา', roman: 'maa', meaning: 'come', audio: 'audio/maa.mp3' },
+    { thai: 'ดี', roman: 'dee', meaning: 'good', audio: 'audio/dee.mp3' },
+    { thai: 'ดู', roman: 'du', meaning: 'look/watch', audio: 'audio/du.mp3' },
+    { thai: 'นอน', roman: 'non', meaning: 'sleep', audio: 'audio/non.mp3' },
+    { thai: 'อ่าน', roman: 'an', meaning: 'read', audio: 'audio/an.mp3' },
+    { thai: 'เขียน', roman: 'khian', meaning: 'write', audio: 'audio/khian.mp3' },
+    { thai: 'ครอบครัว', roman: 'kropkrua', meaning: 'family', audio: 'audio/kropkrua.mp3' },
+    { thai: 'วันนี้', roman: 'wannee', meaning: 'today', audio: 'audio/wannee.mp3' },
+    { thai: 'เช้า', roman: 'chao', meaning: 'morning', audio: 'audio/chao.mp3' },
+    { thai: 'ตลาด', roman: 'talat', meaning: 'market', audio: 'audio/talat.mp3' },
+    { thai: 'ร้าน', roman: 'raan', meaning: 'shop', audio: 'audio/raan.mp3' },
+    { thai: 'แม่', roman: 'mae', meaning: 'mother', audio: 'audio/mae.mp3' },
+    { thai: 'พ่อ', roman: 'pho', meaning: 'father', audio: 'audio/pho.mp3' }
+    ];
+
+    const wordTableBody = document.getElementById('wordTableBody');
+    const practiceWordSelect = document.getElementById('practiceWordSelect');
+    const practiceThai = document.getElementById('practiceThai');
+    const practiceRoman = document.getElementById('practiceRoman');
+    const practiceMeaning = document.getElementById('practiceMeaning');
+    const practiceCheck = document.getElementById('practiceCheck');
+    const practiceShow = document.getElementById('practiceShow');
+    const practiceResult = document.getElementById('practiceResult');
+    const recordSpeechBtn = document.getElementById('recordSpeechBtn');
+    const speechResult = document.getElementById('speechResult');
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    function speakThai(text) {
+      if (!window.speechSynthesis) {
+        alert('Your browser does not support speech synthesis.');
+        return;
+      }
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'th-TH';
+      utterance.rate = 0.9;
+      utterance.pitch = 1;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utterance);
+    }
+    function playWordAudio(audioPath) {
+      if (!audioPath) {
+        console.warn('No audio file specified.');
+        return;
+      }
+
+      const audio = new Audio(audioPath);
+      audio.currentTime = 0;
+      audio.play().catch(error => {
+        console.error('Error playing audio:', error);
+      });
+    }
+
+    function playClickSound() {
+      try {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        oscillator.frequency.setValueAtTime(600, audioContext.currentTime);
+        oscillator.type = 'sine';
+        
+        gainNode.gain.setValueAtTime(0.05, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.15);
+        
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.15);
+      } catch (e) {
+        // Fallback if Web Audio API not supported
+        console.log('Audio not supported');
+      }
+    }
+    function renderWordTable() {
+      wordTableBody.innerHTML = words
+        .map((item, index) => ({ ...item, index: index + 1 }))
+        .map(item => `
+          <tr>
+            <td>${item.index}</td>
+            <td>${item.thai}</td>
+            <td>${item.roman}</td>
+            <td>${item.meaning}</td>
+            <td>
+            <button type="button" class="listen-btn" onclick="playClickSound(); playWordAudio('${item.audio}')">🔊</button></td>
+          </tr>
+        `)
+        .join('');
+    }
+
+    window.playClickSound = playClickSound;
+
+    function populatePracticeSelect() {
+      practiceWordSelect.innerHTML = words.map((item, index) => `
+        <option value="${index}">${index + 1}. ${item.thai} - ${item.meaning}</option>
+      `).join('');
+    }
+
+    function updatePracticeCard() {
+      const selected = words[practiceWordSelect.value];
+      practiceThai.textContent = selected.thai;
+      practiceRoman.textContent = selected.roman;
+      practiceMeaning.textContent = selected.meaning;
+      practiceResult.textContent = '';
+      practiceResult.className = '';
+      speechResult.textContent = '';
+      clearCanvas();
+      prepareReference();
+    }
+
+    function showPracticeAnswer() {
+      const selected = words[practiceWordSelect.value];
+      practiceResult.textContent = `Correct writing: "${selected.thai}".`;
+      practiceResult.className = 'practice-result correct';
+    }
+
+    const canvas = document.getElementById('writeCanvas');
+    const ctx = canvas.getContext('2d');
+    const refCanvas = document.createElement('canvas');
+    const refCtx = refCanvas.getContext('2d');
+    let drawing = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    function setCanvasSize() {
+      const ratio = window.devicePixelRatio || 1;
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = '#34495e';
+      if (practiceWordSelect.value !== undefined) {
+        prepareReference();
+      }
+    }
+
+    function getPointerPosition(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      drawing = true;
+      const pos = getPointerPosition(e);
+      lastX = pos.x;
+      lastY = pos.y;
+    }
+
+    function stopDraw() {
+      drawing = false;
+    }
+
+    function draw(e) {
+      if (!drawing) return;
+      const pos = getPointerPosition(e);
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+      lastX = pos.x;
+      lastY = pos.y;
+    }
+
+    function prepareReference() {
+      const selected = words[practiceWordSelect.value];
+      refCanvas.width = canvas.width;
+      refCanvas.height = canvas.height;
+      refCtx.setTransform(1, 0, 0, 1, 0, 0);
+      refCtx.clearRect(0, 0, refCanvas.width, refCanvas.height);
+      refCtx.fillStyle = '#000000';
+      const fontSize = Math.min(canvas.clientWidth / 2, canvas.clientHeight * 0.9);
+      refCtx.font = `bold ${fontSize}px serif`;
+      refCtx.textBaseline = 'middle';
+      refCtx.textAlign = 'center';
+      refCtx.filter = 'blur(6px)';
+      const x = canvas.clientWidth / 2;
+      const y = canvas.clientHeight / 2;
+      refCtx.fillText(selected.thai, x, y);
+      refCtx.filter = 'none';
+    }
+
+    function normalizeText(text) {
+      return text
+        .toString()
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, '')
+        .replace(/[^\u0E00-\u0E7F\w]/g, '');
+    }
+
+    function levenshteinDistance(a, b) {
+      const matrix = [];
+      for (let i = 0; i <= b.length; i++) {
+        matrix[i] = [i];
+      }
+      for (let j = 0; j <= a.length; j++) {
+        matrix[0][j] = j;
+      }
+      for (let i = 1; i <= b.length; i++) {
+        for (let j = 1; j <= a.length; j++) {
+          if (b.charAt(i - 1) === a.charAt(j - 1)) {
+            matrix[i][j] = matrix[i - 1][j - 1];
+          } else {
+            matrix[i][j] = Math.min(
+              matrix[i - 1][j - 1] + 1,
+              matrix[i][j - 1] + 1,
+              matrix[i - 1][j] + 1
+            );
+          }
+        }
+      }
+      return matrix[b.length][a.length];
+    }
+
+    function getSpeechMatchPercent(target, recognized) {
+      const normalizedTarget = normalizeText(target);
+      const normalizedRecognized = normalizeText(recognized);
+      if (!normalizedTarget.length || !normalizedRecognized.length) return 0;
+      const distance = levenshteinDistance(normalizedTarget, normalizedRecognized);
+      const maxLen = Math.max(normalizedTarget.length, normalizedRecognized.length);
+      return Math.max(0, Math.round((1 - distance / maxLen) * 100));
+    }
+
+    function startSpeechCheck() {
+      const selected = words[practiceWordSelect.value];
+      speechResult.textContent = '';
+      if (!SpeechRecognition) {
+        speechResult.textContent = 'Microphone recognition is not supported in this browser.';
+        speechResult.style.color = '#721c24';
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'th-TH';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      recordSpeechBtn.textContent = 'Listening...';
+      recordSpeechBtn.disabled = true;
+      speechResult.textContent = 'Speak the word clearly, please.';
+      speechResult.style.color = '#34495e';
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        const percent = getSpeechMatchPercent(selected.thai, transcript);
+        speechResult.innerHTML = `Recognized: <strong>${transcript}</strong><br>Match: <strong>${percent}%</strong> to "${selected.thai}"`;
+        speechResult.style.color = percent >= 70 ? '#155724' : '#721c24';
+      };
+
+      recognition.onerror = (event) => {
+        speechResult.textContent = `Speech recognition error: ${event.error}`;
+        speechResult.style.color = '#721c24';
+      };
+
+      recognition.onend = () => {
+        recordSpeechBtn.textContent = 'Record Pronunciation';
+        recordSpeechBtn.disabled = false;
+      };
+
+      recognition.start();
+    }
+
+    function checkPractice() {
+      const selected = words[practiceWordSelect.value];
+      prepareReference();
+      const userData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      const refData = refCtx.getImageData(0, 0, refCanvas.width, refCanvas.height).data;
+      let drawnPixels = 0;
+      let matchPixels = 0;
+      let refPixels = 0;
+
+      for (let i = 0; i < userData.length; i += 4) {
+        const userAlpha = userData[i + 3];
+        const refAlpha = refData[i + 3];
+        if (refAlpha > 40) refPixels += 1;
+        if (userAlpha > 40) drawnPixels += 1;
+        if (userAlpha > 40 && refAlpha > 40) matchPixels += 1;
+      }
+
+      const overlap = refPixels > 0 ? matchPixels / refPixels : 0;
+      const drawingCoverage = drawnPixels > 0 ? matchPixels / drawnPixels : 0;
+      const hasDrawing = drawnPixels > 500;
+      const correct = hasDrawing && overlap > 0.08 && drawingCoverage > 0.05;
+
+      if (!hasDrawing) {
+        practiceResult.textContent = 'Please write on the canvas first before checking.';
+        practiceResult.className = 'practice-result wrong';
+        return;
+      }
+
+      if (correct) {
+        practiceResult.textContent = `Great! Your writing looks close to "${selected.thai}".`;
+        practiceResult.className = 'practice-result correct';
+      } else {
+        practiceResult.textContent = `Almost there! Your writing is readable. Try again for better accuracy.`;
+        practiceResult.className = 'practice-result wrong';
+      }
+    }
+
+    function clearCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      practiceResult.textContent = '';
+      practiceResult.className = '';
+    }
+
+    window.addEventListener('resize', setCanvasSize);
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', stopDraw);
+    canvas.addEventListener('mouseout', stopDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', draw, { passive: false });
+    canvas.addEventListener('touchend', stopDraw);
+
+    document.getElementById('clearCanvasBtn').addEventListener('click', () => { playClickSound(); clearCanvas(); });
+    practiceCheck.addEventListener('click', () => { playClickSound(); checkPractice(); });
+    recordSpeechBtn.addEventListener('click', () => { playClickSound(); startSpeechCheck(); });
+
+    window.speakThai = speakThai;
+
+    practiceWordSelect.addEventListener('change', updatePracticeCard);
+    practiceShow.addEventListener('click', () => { playClickSound(); showPracticeAnswer(); });
+
+    renderWordTable();
+    populatePracticeSelect();
+    updatePracticeCard();
+    setCanvasSize();
+  </script>
+</body>
+</html>

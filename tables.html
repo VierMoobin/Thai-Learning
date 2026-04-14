@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LESSON 1 - Thai alphabet table</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>  
+  <button class="back-btn top-left" onclick="window.location.href='index.html'">⬅ Back</button>
+  <h1 style="text-align: center;">LESSON 1: Thai alphabet table</h1>
+
+  <h2 style="text-align: center;">Thai Consonants (ก-ฮ)</h2>
+  <h3 style="text-align: center; color: crimson;">Click on a consonant to hear its sound</h3>
+  <!-- ตารางตัวอักษรไทย ก-ฮ -->
+  <table class="consonant-table">
+    <tr>
+      <td class="consonant"><div class="letter">ก</div><small>gor gai</small></td>
+      <td class="consonant"><div class="letter">ข</div><small>kaw khai</small></td>
+      <td class="consonant"><div class="letter">ค</div><small>kaw khuat</small></td>
+      <td class="consonant"><div class="letter">ฅ</div><small>kaw khon</small></td>
+      <td class="consonant"><div class="letter">ฆ</div><small>kaw ra-khang</small></td>
+    </tr>
+    <tr>
+      <td class="consonant"><div class="letter">ง</div><small>ngor ngu</small></td>
+      <td class="consonant"><div class="letter">จ</div><small>chor chan</small></td>
+      <td class="consonant"><div class="letter">ฉ</div><small>chor ching</small></td>
+      <td class="consonant"><div class="letter">ช</div><small>chor chang</small></td>
+      <td class="consonant"><div class="letter">ซ</div><small>sor so</small></td>
+    </tr>
+    <tr>
+      <td class="consonant"><div class="letter">ฌ</div><small>chor cher</small></td>
+      <td class="consonant"><div class="letter">ญ</div><small>yor ying</small></td>
+      <td class="consonant"><div class="letter">ด</div><small>dor dek</small></td>
+      <td class="consonant"><div class="letter">ฎ</div><small>dor cha-da</small></td>
+      <td class="consonant"><div class="letter">ฏ</div><small>tor pak-tak</small></td>
+    </tr>
+    <tr>
+      <td class="consonant"><div class="letter">ฐ</div><small>thor than</small></td>
+      <td class="consonant"><div class="letter">ฑ</div><small>thor monto</small></td>
+      <td class="consonant"><div class="letter">ฒ</div><small>thor putao</small></td>
+      <td class="consonant"><div class="letter">ณ</div><small>nor nen</small></td>
+      <td class="consonant"><div class="letter">ต</div><small>tor tao</small></td>
+    </tr>
+    <tr>
+      <td class="consonant"><div class="letter">ถ</div><small>thor thung</small></td>
+      <td class="consonant"><div class="letter">ท</div><small>thor thahan</small></td>
+      <td class="consonant"><div class="letter">ธ</div><small>thor thong</small></td>
+      <td class="consonant"><div class="letter">น</div><small>nor nu</small></td>
+      <td class="consonant"><div class="letter">บ</div><small>bor bai-mai</small></td>
+    </tr>
+    <tr>
+      <td class="consonant"><div class="letter">ป</div><small>por pla</small></td>
+      <td class="consonant"><div class="letter">ผ</div><small>phor pheung</small></td>
+      <td class="consonant"><div class="letter">ฝ</div><small>phor faa</small></td>
+      <td class="consonant"><div class="letter">พ</div><small>phor paan</small></td>
+      <td class="consonant"><div class="letter">ฟ</div><small>for fan</small></td>
+    </tr>
+    <tr>
+      <td class="consonant"><div class="letter">ภ</div><small>phor sam-phao</small></td>
+      <td class="consonant"><div class="letter">ม</div><small>mor ma</small></td>
+      <td class="consonant"><div class="letter">ย</div><small>yor yak</small></td>
+      <td class="consonant"><div class="letter">ร</div><small>ror rua</small></td>
+      <td class="consonant"><div class="letter">ล</div><small>lor ling</small></td>
+    </tr>
+    <tr>
+      <td class="consonant"><div class="letter">ว</div><small>wor waen</small></td>
+      <td class="consonant"><div class="letter">ศ</div><small>sor sala</small></td>
+      <td class="consonant"><div class="letter">ษ</div><small>sor rue-si</small></td>
+      <td class="consonant"><div class="letter">ส</div><small>sor suea</small></td>
+      <td class="consonant"><div class="letter">ห</div><small>hor heep</small></td>
+    </tr>
+    <tr>
+      <td class="consonant"><div class="letter">ฬ</div><small>lor chula</small></td>
+      <td class="consonant"><div class="letter">อ</div><small>or aang</small></td>
+      <td class="consonant"><div class="letter">ฮ</div><small>hor nok-huk</small></td>
+    </tr>
+  </table>
+
+  <h2 style="text-align: center;">Thai Vowels Table (ตารางสระภาษาไทย)</h2>
+  <div class="vowels-container" style="padding: 0;">
+    <table class="vowel-complete-table">
+      <thead>
+        <tr>
+          <th>Example</th>
+          <th>Vowel Mark</th>
+          <th>Type</th>
+          <th>Pronunciation</th>
+          <th>Sound</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>อา</td>
+          <td class="vowel-mark-large">า</td>
+          <td><span class="long-badge">Long</span></td>
+          <td>aa</td>
+          <td><button class="sound-btn" onclick="playAudio('audio/audio vowels/aa.mp3')" title="Click to hear the sound">🔊 Hear</button></td>
+        </tr>
+        <tr>
+          <td>อี</td>
+          <td class="vowel-mark-large">ี</td>
+          <td><span class="long-badge">Long</span></td>
+          <td>ee</td>
+          <td><button class="sound-btn" onclick="playAudio('audio/audio vowels/ee.mp3')" title="Click to hear the sound">🔊 Hear</button></td>
+        </tr>
+        <tr>
+          <td>อู</td>
+          <td class="vowel-mark-large">ู</td>
+          <td><span class="long-badge">Long</span></td>
+          <td>oo</td>
+          <td><button class="sound-btn" onclick="playAudio('audio/audio vowels/oo.mp3')" title="Click to hear the sound">🔊 Hear</button></td>
+        </tr>
+        <tr>
+          <td>เอ</td>
+          <td class="vowel-mark-large">เ</td>
+          <td><span class="long-badge">Long</span></td>
+          <td>ay</td>
+          <td><button class="sound-btn" onclick="playAudio('audio/audio vowels/ay.mp3')" title="Click to hear the sound">🔊 Hear</button></td>
+        </tr>
+        <tr>
+          <td>โอ</td>
+          <td class="vowel-mark-large">โ</td>
+          <td><span class="long-badge">Long</span></td>
+          <td>o</td>
+          <td><button class="sound-btn" onclick="playAudio('audio/audio vowels/o.mp3')" title="Click to hear the sound">🔊 Hear</button></td>
+        </tr>
+        <tr>
+          <td>เออ</td>
+          <td class="vowel-mark-large">เ...อ</td>
+          <td><span class="long-badge">Long</span></td>
+          <td>oe</td>
+          <td><button class="sound-btn" onclick="playAudio('audio/audio vowels/oe.mp3')" title="Click to hear the sound">🔊 Hear</button></td>
+        </tr>
+        <tr>
+          <td>อุ</td>
+          <td class="vowel-mark-large">ุ</td>
+          <td><span class="long-badge">Long</span></td>
+          <td>u</td>
+          <td><button class="sound-btn" onclick="playAudio('audio/audio vowels/oo.mp3')" title="Click to hear the sound">🔊 Hear</button></td>
+        </tr>
+
+        <tr class="separator-row">
+          <td colspan="5"></td>
+        </tr>
+        <tr>
+          <td>อะ</td>
+          <td class="vowel-mark-large">ะ</td>
+          <td><span class="short-badge">Short</span></td>
+          <td>a</td>
+          <td><button class="sound-btn" onclick="playAudio('audio/audio vowels/a.mp3')" title="Click to hear the sound">🔊 Hear</button></td>
+        </tr>
+        <tr>
+          <td>อัน</td>
+          <td class="vowel-mark-large">ั</td>
+          <td><span class="short-badge">Short</span></td>
+          <td>a</td>
+          <td><button class="sound-btn" onclick="playAudio('audio/audio vowels/a.mp3')" title="Click to hear the sound">🔊 Hear</button></td>
+        </tr>
+        <tr>
+          <td>อิ</td>
+          <td class="vowel-mark-large">ิ</td>
+          <td><span class="short-badge">Short</span></td>
+          <td>i</td>
+          <td><button class="sound-btn" onclick="playAudio('audio/audio vowels/i.mp3')" title="Click to hear the sound">🔊 Hear</button></td>
+        </tr>
+        <tr>
+          <td>อึ</td>
+          <td class="vowel-mark-large">ึ</td>
+          <td><span class="short-badge">Short</span></td>
+          <td>ue</td>
+          <td><button class="sound-btn" onclick="playAudio('audio/audio vowels/ue.mp3')" title="Click to hear the sound">🔊 Hear</button></td>
+        </tr>
+        <tr>
+          <td>เอะ</td>
+          <td class="vowel-mark-large">เ...ะ</td>
+          <td><span class="short-badge">Short</span></td>
+          <td>e</td>
+          <td><button class="sound-btn" onclick="playAudio('audio/audio vowels/e.mp3')" title="Click to hear the sound">🔊 Hear</button></td>
+        </tr>
+        <tr>
+          <td>ออ</td>
+          <td class="vowel-mark-large">อ</td>
+          <td><span class="short-badge">Short</span></td>
+          <td>aw</td>
+          <td><button class="sound-btn" onclick="playAudio('audio/audio vowels/aw.mp3')" title="Click to hear the sound">🔊 Hear</button></td>
+        </tr>
+        <tr>
+          <td>อือ</td>
+          <td class="vowel-mark-large">ื</td>
+          <td><span class="short-badge">Short</span></td>
+          <td>ue</td>
+          <td><button class="sound-btn" onclick="playAudio('audio/audio vowels/ue.mp3')" title="Click to hear the sound">🔊 Hear</button></td>
+        </tr>
+        <tr>
+          <td>ใอ</td>
+          <td class="vowel-mark-large">ใ</td>
+          <td><span class="short-badge">Short</span></td>
+          <td>ai</td>
+          <td><button class="sound-btn" onclick="playAudio('audio/audio vowels/ai.mp3')" title="Click to hear the sound">🔊 Hear</button></td>
+        </tr>
+        <tr>
+          <td>ไอ</td>
+          <td class="vowel-mark-large">ไ</td>
+          <td><span class="short-badge">Short</span></td>
+          <td>ai</td>
+          <td><button class="sound-btn" onclick="playAudio('audio/audio vowels/ai.mp3')" title="Click to hear the sound">🔊 Hear</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

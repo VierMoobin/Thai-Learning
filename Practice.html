@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lesson 3 - Thai Practice Exercises</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .quiz-container {
+      max-width: 980px;
+      margin: 0 auto 40px;
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+    }
+    .question-card {
+      border: 1px solid #e8eef5;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 22px;
+      background: #fafbfc;
+    }
+    .question-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 18px;
+      color: #2c3e50;
+    }
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+    .option-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      color: #34495e;
+      user-select: none;
+    }
+    .option-label input {
+      transform: scale(1.2);
+    }
+    .input-answer {
+      width: 100%;
+      max-width: 280px;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e0;
+      border-radius: 12px;
+      font-size: 1rem;
+      color: #34495e;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input-answer:focus {
+      border-color: #48a3c6;
+      box-shadow: 0 0 0 4px rgba(72, 163, 198, 0.12);
+    }
+    .answer-text {
+      display: none;
+      padding: 16px;
+      border-radius: 14px;
+      line-height: 1.7;
+    }
+    .answer-text.correct {
+      background: #e6f7ed;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .answer-text.wrong {
+      background: #fdecea;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .quiz-button {
+      background: linear-gradient(135deg, #48a3c6 0%, #3d8ba8 100%);
+      color: white;
+      border: none;
+      padding: 14px 26px;
+      border-radius: 28px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(72, 163, 198, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .quiz-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(72, 163, 198, 0.25);
+    }
+    .difficulty-select {
+      text-align: center;
+      margin-bottom: 28px;
+      color: #34495e;
+    }
+    .difficulty-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .difficulty-btn {
+      background: #eef5fb;
+      border: 2px solid transparent;
+      color: #34495e;
+      padding: 12px 22px;
+      border-radius: 24px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .difficulty-btn:hover {
+      background: #d8e9f8;
+    }
+    .difficulty-btn.active {
+      background: #48a3c6;
+      color: white;
+      border-color: #2f7ea4;
+      box-shadow: 0 10px 22px rgba(72, 163, 198, 0.25);
+    }
+    #score {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 1.15rem;
+      color: #2c3e50;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <button class="back-btn top-left" onclick="window.location.href='index.html'">⬅ Back</button>
+  <h1 style="text-align: center;">Lesson 3: Practice Exercises</h1>
+  <p style="text-align: center; max-width: 860px; margin: 0 auto 30px; color: #4a5a6a; font-size: 1rem; line-height: 1.7;">
+    Choose a difficulty level and complete 15 practice items for each mode. Easy focuses on Thai vowels and consonants, Medium uses daily life true/false statements, and Hard asks you to fill in the blank with the correct Thai word.
+  </p>
+
+  <div class="difficulty-select">
+    <p>Choose your difficulty level before starting Lesson 3.</p>
+    <div class="difficulty-buttons">
+      <button type="button" class="difficulty-btn active" data-level="easy">Easy</button>
+      <button type="button" class="difficulty-btn" data-level="medium">Medium</button>
+      <button type="button" class="difficulty-btn" data-level="hard">Hard</button>
+    </div>
+  </div>
+
+  <div class="quiz-container">
+    <form id="quizForm"></form>
+
+    <div class="controls">
+      <button class="quiz-button" id="submit-btn" type="button">Check Answers</button>
+      <button class="quiz-button" id="reset-btn" type="button">Reset</button>
+    </div>
+
+    <div id="score"></div>
+  </div>
+
+  <script>
+    const quizSets = {
+      easy: [
+        { question: '1. "ก" is the first consonant in the Thai alphabet.', answer: 'true', explanation: 'True. "ก" (gor gai) is the first consonant in the Thai alphabet.', type: 'tf' },
+        { question: '2. "ข" is the consonant "kaw khai".', answer: 'true', explanation: 'True. "ข" is pronounced "kaw khai".', type: 'tf' },
+        { question: '3. "ค" is the consonant "kaw khuat".', answer: 'true', explanation: 'True. "ค" is pronounced "kaw khuat".', type: 'tf' },
+        { question: '4. "อา" is a long vowel.', answer: 'true', explanation: 'True. "อา" is a long vowel and sounds like "aa".', type: 'tf' },
+        { question: '5. "อี" is a short vowel.', answer: 'false', explanation: 'False. "อี" is a long vowel and sounds like "ee".', type: 'tf' },
+        { question: '6. "อุ" uses the vowel mark "ุ".', answer: 'true', explanation: 'True. "อุ" is written with the mark "ุ".', type: 'tf' },
+        { question: '7. "อู" uses the vowel mark "ู".', answer: 'true', explanation: 'True. "อู" uses the long vowel mark "ู".', type: 'tf' },
+        { question: '8. "สระ" means vowel in Thai.', answer: 'true', explanation: 'True. "สระ" means vowel.', type: 'tf' },
+        { question: '9. "ญ" is called "yor ying".', answer: 'true', explanation: 'True. "ญ" is the consonant "yor ying".', type: 'tf' },
+        { question: '10. "ใ" and "ไ" make the same sound "ai".', answer: 'true', explanation: 'True. Both "ใ" and "ไ" produce the "ai" sound.', type: 'tf' },
+        { question: '11. "ออ" is a short vowel sound.', answer: 'true', explanation: 'True. "ออ" is usually pronounced as the short sound "aw".', type: 'tf' },
+        { question: '12. "ง" is the consonant "ngor ngu".', answer: 'true', explanation: 'True. "ง" is pronounced "ngor ngu".', type: 'tf' },
+        { question: '13. "พ" is pronounced "phor phao".', answer: 'true', explanation: 'True. "พ" is the consonant "phor phao".', type: 'tf' },
+        { question: '14. "ร" is the consonant "ror rua".', answer: 'true', explanation: 'True. "ร" is pronounced "ror rua".', type: 'tf' },
+        { question: '15. "ไ" is a consonant.', answer: 'false', explanation: 'False. "ไอ" is a vowel sound spelled with "ไ".', type: 'tf' }
+      ],
+      medium: [
+        { question: '1. "สวัสดี" is used to say hello.', answer: 'true', explanation: 'True. "สวัสดี" means hello.', type: 'tf' },
+        { question: '2. "ขอบคุณ" means thank you.', answer: 'true', explanation: 'True. "ขอบคุณ" is thank you.', type: 'tf' },
+        { question: '3. "บ้าน" means house.', answer: 'true', explanation: 'True. "บ้าน" means house.', type: 'tf' },
+        { question: '4. "ตลาด" means temple.', answer: 'false', explanation: 'False. "ตลาด" means market.', type: 'tf' },
+        { question: '5. "น้ำ" means water.', answer: 'true', explanation: 'True. "น้ำ" means water.', type: 'tf' },
+        { question: '6. "กิน" means to eat.', answer: 'true', explanation: 'True. "กิน" means to eat.', type: 'tf' },
+        { question: '7. "นอน" means to sleep.', answer: 'true', explanation: 'True. "นอน" means to sleep.', type: 'tf' },
+        { question: '8. "เดิน" means to run.', answer: 'false', explanation: 'False. "เดิน" means to walk.', type: 'tf' },
+        { question: '9. "อ่าน" means to read.', answer: 'true', explanation: 'True. "อ่าน" means to read.', type: 'tf' },
+        { question: '10. "ฟัง" means to listen.', answer: 'true', explanation: 'True. "ฟัง" means to listen.', type: 'tf' },
+        { question: '11. "โรงเรียน" means school.', answer: 'true', explanation: 'True. "โรงเรียน" means school.', type: 'tf' },
+        { question: '12. "เพื่อน" means friend.', answer: 'true', explanation: 'True. "เพื่อน" means friend.', type: 'tf' },
+        { question: '13. "ช้าง" means elephant.', answer: 'true', explanation: 'True. "ช้าง" means elephant.', type: 'tf' },
+        { question: '14. "แมว" means dog.', answer: 'false', explanation: 'False. "แมว" means cat.', type: 'tf' },
+        { question: '15. "อร่อย" means delicious.', answer: 'true', explanation: 'True. "อร่อย" means delicious.', type: 'tf' }
+      ],
+      hard: [
+        { question: '1. Fill in the blank: ผม ___ ภาษาไทย. (to speak)', answer: 'พูด', explanation: 'The sentence is "ผมพูดภาษาไทย" meaning "I speak Thai".', type: 'fill' },
+        { question: '2. Fill in the blank: เธอ ___ ข้าวแล้ว. (to eat)', answer: 'กิน', explanation: 'The sentence is "เธอกินข้าวแล้ว" meaning "She has eaten rice already".', type: 'fill' },
+        { question: '3. Fill in the blank: เรา ___ บ้าน. (return)', answer: 'กลับ', explanation: 'The sentence is "เรากลับบ้าน" meaning "We return home".', type: 'fill' },
+        { question: '4. Fill in the blank: เขา ___ เพลง. (listen)', answer: 'ฟัง', explanation: 'The sentence is "เขาฟังเพลง" meaning "He listens to music".', type: 'fill' },
+        { question: '5. Fill in the blank: แม่ ___ น้ำ. (drink)', answer: 'ดื่ม', explanation: 'The sentence is "แม่ดื่มน้ำ" meaning "Mother drinks water".', type: 'fill' },
+        { question: '6. Fill in the blank: พ่อ ___ รถ. (drive)', answer: 'ขับ', explanation: 'The sentence is "พ่อขับรถ" meaning "Dad drives a car".', type: 'fill' },
+        { question: '7. Fill in the blank: เด็กๆ ___ ลูกบอล. (play)', answer: 'เล่น', explanation: 'The sentence is "เด็กๆเล่นลูกบอล" meaning "The children play with the ball".', type: 'fill' },
+        { question: '8. Fill in the blank: วันนี้ ___ ฝน. (rain)', answer: 'ตก', explanation: 'The sentence is "วันนี้ตกฝน" meaning "It rains today".', type: 'fill' },
+        { question: '9. Fill in the blank: ฉัน ___ หนังสือ. (read)', answer: 'อ่าน', explanation: 'The sentence is "ฉันอ่านหนังสือ" meaning "I read a book".', type: 'fill' },
+        { question: '10. Fill in the blank: คุณ ___ ภาษาอังกฤษ. (speak)', answer: 'พูด', explanation: 'The sentence is "คุณพูดภาษาอังกฤษ" meaning "You speak English".', type: 'fill' },
+        { question: '11. Fill in the blank: ครู ___ นักเรียน. (teach)', answer: 'สอน', explanation: 'The sentence is "ครูสอนนักเรียน" meaning "The teacher teaches the students".', type: 'fill' },
+        { question: '12. Fill in the blank: น้อง ___ ถนน. (cross)', answer: 'ข้าม', explanation: 'The sentence is "น้องข้ามถนน" meaning "The younger sibling crosses the street".', type: 'fill' },
+        { question: '13. Fill in the blank: คุณ ___ อาหาร. (buy)', answer: 'ซื้อ', explanation: 'The sentence is "คุณซื้ออาหาร" meaning "You buy food".', type: 'fill' },
+        { question: '14. Fill in the blank: เรา ___ โรงเรียน. (go)', answer: 'ไป', explanation: 'The sentence is "เราไปโรงเรียน" meaning "We go to school".', type: 'fill' },
+        { question: '15. Fill in the blank: เขา ___ หนังสือ. (read)', answer: 'อ่าน', explanation: 'The sentence is "เขาอ่านหนังสือ" meaning "He reads a book".', type: 'fill' }
+      ]
+    };
+
+    const form = document.getElementById('quizForm');
+    const scoreEl = document.getElementById('score');
+    const submitBtn = document.getElementById('submit-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const levelButtons = document.querySelectorAll('.difficulty-btn');
+    let currentLevel = 'easy';
+
+    function renderQuestions(level) {
+      const questions = quizSets[level];
+      form.innerHTML = questions.map((item, index) => `
+        <div class="question-card" data-answer="${item.answer}" data-type="${item.type}">
+          <h3>${item.question}</h3>
+          <div class="options">
+            ${item.type === 'fill' ? `
+              <input type="text" name="q${index + 1}" class="input-answer" placeholder="Type your answer here">
+            ` : `
+              <label class="option-label"><input type="radio" name="q${index + 1}" value="true"> True</label>
+              <label class="option-label"><input type="radio" name="q${index + 1}" value="false"> False</label>
+            `}
+          </div>
+          <div class="answer-text" id="answer${index + 1}">
+            <strong>Correct:</strong> ${item.explanation}
+          </div>
+        </div>
+      `).join('');
+      resetQuiz(true);
+    }
+
+    function showResults() {
+      const questions = document.querySelectorAll('.question-card');
+      let correctCount = 0;
+
+      questions.forEach((question, index) => {
+        const answer = question.getAttribute('data-answer');
+        const type = question.getAttribute('data-type');
+        const selectedElement = form['q' + (index + 1)];
+        const selected = selectedElement ? (type === 'fill' ? selectedElement.value.trim() : selectedElement.value) : '';
+        const answerBox = document.getElementById('answer' + (index + 1));
+        const isCorrect = type === 'fill' ? selected.toLowerCase() === answer.toLowerCase() : selected === answer;
+
+        if (isCorrect) {
+          correctCount += 1;
+          answerBox.className = 'answer-text correct';
+          answerBox.style.display = 'block';
+        } else {
+          answerBox.className = 'answer-text wrong';
+          answerBox.style.display = 'block';
+        }
+      });
+
+      scoreEl.textContent = `Your score: ${correctCount} / ${questions.length}`;
+    }
+
+    function resetQuiz(skipReset = false) {
+      scoreEl.textContent = '';
+      const answerBoxes = document.querySelectorAll('.answer-text');
+      answerBoxes.forEach(box => {
+        box.style.display = 'none';
+        box.className = 'answer-text';
+      });
+      if (!skipReset) {
+        form.reset();
+      }
+    }
+
+    function setLevel(level) {
+      currentLevel = level;
+      levelButtons.forEach(button => {
+        button.classList.toggle('active', button.dataset.level === level);
+      });
+      renderQuestions(level);
+    }
+
+    levelButtons.forEach(button => {
+      button.addEventListener('click', () => setLevel(button.dataset.level));
+    });
+
+    submitBtn.addEventListener('click', showResults);
+    resetBtn.addEventListener('click', () => resetQuiz(false));
+
+    renderQuestions(currentLevel);
+  </script>
+</body>
+</html>
